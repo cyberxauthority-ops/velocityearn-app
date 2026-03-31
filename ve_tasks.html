@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>VelocityEarn - Speed Runs</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src='//libtl.com/sdk.js' data-zone='10409696' data-sdk='show_10409696'></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#171717",          // Deep Carbon / Asphalt
+                        "on-surface": "#F8FAFC",       
+                        "surface-container-lowest": "#0A0A0A", 
+                        "surface-container-low": "#262626",
+                        "surface-container": "#404040",
+                        "on-surface-variant": "#A3A3A3", 
+                        "primary": "#E11D48",          // Neon Crimson Red
+                        "primary-container": "#9F1239",
+                        "on-primary": "#FFFFFF",       
+                        "secondary": "#F59E0B",        // Turbo Amber
+                    },
+                    fontFamily: {
+                        "headline": ["Orbitron", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #171717; 
+            -webkit-tap-highlight-color: transparent; 
+            min-height: max(884px, 100dvh); 
+        }
+        
+        h1, h2, h3, .font-headline { 
+            font-family: 'Orbitron', sans-serif; 
+        }
+        
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        .red-glow-subtle { 
+            box-shadow: 0 0 15px rgba(225, 29, 72, 0.15); 
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+
+    <header class="fixed top-0 w-full z-50 bg-[#171717]/90 backdrop-blur-xl flex items-center justify-between px-5 h-16 border-b border-primary/30">
+        <div class="flex items-center gap-3">
+            <span class="font-headline text-lg font-bold tracking-widest text-on-surface uppercase transform -skew-x-6">Speed Runs</span>
+        </div>
+        <div class="bg-primary/10 border border-primary/40 px-3 py-1.5 rounded-lg shadow-sm transform -skew-x-6">
+            <span id="available-count" class="text-xs font-bold text-primary tracking-widest uppercase font-headline">20 Ready</span>
+        </div>
+    </header>
+
+    <main class="pt-24 px-5 max-w-md mx-auto w-full">
+        
+        <div class="bg-surface-container-low border border-primary/30 rounded-xl p-5 mb-8 relative overflow-hidden red-glow-subtle transform -skew-x-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none"></div>
+            <div class="flex gap-4 relative z-10">
+                <span class="material-symbols-outlined text-primary mt-0.5">sports_score</span>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    <span class="text-primary font-bold uppercase tracking-widest text-[10px]">Track Rules:</span> 
+                    Initiate a speed run by connecting to the sponsor page. Keep your engine running on the page until the timer hits zero to secure your V-Tokens.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" id="task-grid">
+            </div>
+        
+    </main>
+
+    <div id="ad-overlay" class="fixed inset-0 z-[100] bg-[#171717]/95 backdrop-blur-md flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-surface-container-low p-8 rounded-2xl border border-primary/50 text-center shadow-[0_0_40px_rgba(225,29,72,0.3)] max-w-[85%] transform -skew-x-3">
+            <span class="material-symbols-outlined text-primary text-5xl mb-4 animate-pulse" style="font-variation-settings: 'FILL' 1;">speed</span>
+            <h3 class="text-xl font-headline font-bold text-white mb-2 uppercase tracking-wider">Run in Progress</h3>
+            <p class="text-xs text-primary mb-6 bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20">
+                Do not cut the engine early!
+            </p>
+            <div class="text-6xl font-headline font-black text-primary mb-2 italic" id="ad-countdown">0</div>
+            <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Seconds to Finish Line</span>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 w-full z-50">
+        <nav class="bg-surface-container-lowest/95 backdrop-blur-xl border-t border-primary/20 flex justify-around items-center px-2 py-3 pb-safe">
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="index.html">
+                <span class="material-symbols-outlined">home_max</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Hub</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">route</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Runs</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_withdraw.html">
+                <span class="material-symbols-outlined">ev_station</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Pit Stop</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_profile.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Driver</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // === CLOUDFLARE CONFIG ===
+            const API_URL = "https://velocityearn-backend.cyberx-authority.workers.dev";
+            
+            const tg = window.Telegram?.WebApp;
+            if (tg) {
+                tg.expand();
+            }
+            
+            const tgId = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : "test_user_ve001"; 
+
+            // === TASK CONFIGURATION ===
+            const TOTAL_TASKS = 20;
+            const COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 hours
+            
+            const taskGrid = document.getElementById('task-grid');
+            const availableCountEl = document.getElementById('available-count');
+            const popup = document.getElementById('ad-overlay');
+            const countdownEl = document.getElementById('ad-countdown');
+
+            let isTaskActive = false;
+            let currentTaskInterval = null;
+            let targetEndTime = 0;
+            let currentTaskId = null;
+            let currentReward = 0;
+
+            // --- Helper Functions ---
+            function formatTimeLeft(ms) {
+                let totalMins = Math.floor(ms / 60000);
+                let hours = Math.floor(totalMins / 60);
+                let minutes = totalMins % 60;
+                return `${hours}h ${minutes}m`;
+            }
+
+            function showToast(msg) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-surface-container-low border border-primary/50 text-white px-6 py-3 rounded-lg text-sm font-headline font-bold shadow-2xl z-[150] transition-opacity opacity-0 transform -skew-x-6 tracking-wider whitespace-nowrap';
+                toast.innerText = msg;
+                document.body.appendChild(toast);
+                
+                requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+                
+                setTimeout(() => { 
+                    toast.classList.add('opacity-0'); 
+                    setTimeout(() => toast.remove(), 300); 
+                }, 2000);
+            }
+
+            // --- Render Tasks UI ---
+            function renderTasks() {
+                taskGrid.innerHTML = '';
+                let now = Date.now();
+                let availableCount = 0;
+
+                for (let i = 1; i <= TOTAL_TASKS; i++) {
+                    let lastClicked = localStorage.getItem(`ve_task_${i}`);
+                    let timePassed = lastClicked ? now - parseInt(lastClicked) : COOLDOWN_MS;
+
+                    if (timePassed < COOLDOWN_MS) {
+                        // Locked State
+                        let timeLeft = COOLDOWN_MS - timePassed;
+                        taskGrid.insertAdjacentHTML('beforeend', `
+                            <div class="bg-surface-container-lowest rounded-xl p-5 flex flex-col justify-between min-h-[120px] border border-white/5 opacity-50 grayscale transition-all transform -skew-x-2">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-sm font-bold text-on-surface font-headline tracking-widest uppercase">Run ${i}</span>
+                                    <span class="material-symbols-outlined text-xs text-on-surface-variant">lock</span>
+                                </div>
+                                <div class="mt-4 flex items-center gap-2 bg-surface-container-low w-fit px-2 py-1 rounded-md">
+                                    <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                                    <span class="text-xs font-bold text-secondary timer-text" data-expire="${parseInt(lastClicked) + COOLDOWN_MS}">
+                                        ${formatTimeLeft(timeLeft)}
+                                    </span>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        // Active / Available State
+                        availableCount++;
+                        let icon = i % 2 === 0 ? 'route' : 'flag';
+                        taskGrid.insertAdjacentHTML('beforeend', `
+                            <button onclick="startTask(${i})" class="bg-surface-container-low hover:bg-surface-container rounded-xl p-5 flex flex-col justify-between min-h-[120px] border border-primary/30 active:scale-95 transition-all text-left shadow-lg group transform -skew-x-2">
+                                <div class="flex justify-between items-start w-full">
+                                    <span class="text-sm font-bold text-on-surface font-headline group-hover:text-primary transition-colors tracking-widest uppercase">Run ${i}</span>
+                                    <span class="material-symbols-outlined text-sm text-primary bg-primary/10 p-1.5 rounded-md">${icon}</span>
+                                </div>
+                                <span class="text-xs font-bold text-primary mt-4 uppercase tracking-widest flex items-center gap-1">
+                                    Ignite <span class="material-symbols-outlined text-[14px]">play_arrow</span>
+                                </span>
+                            </button>
+                        `);
+                    }
+                }
+                
+                availableCountEl.innerText = `${availableCount} Ready`;
+            }
+
+            // --- Handle Task Click ---
+            window.startTask = function(taskId) {
+                if (isTaskActive) return; 
+                isTaskActive = true; 
+                currentTaskId = taskId;
+                
+                // Randomize time between 3 and 5 minutes
+                const totalSeconds = Math.floor(Math.random() * (300 - 180 + 1)) + 180;
+                targetEndTime = Date.now() + (totalSeconds * 1000);
+                
+                // Randomize reward
+                currentReward = Math.floor(Math.random() * 3) + 3;
+
+                // Open the sponsor page
+                const targetUrl = 'https://my-ad-stealth.web.app/';
+                if (tg && tg.initData) {
+                    tg.openLink(targetUrl);
+                } else {
+                    window.open(targetUrl, '_blank');
+                }
+
+                // Show the overlay
+                countdownEl.innerText = totalSeconds;
+                popup.classList.remove('hidden'); 
+                
+                setTimeout(() => popup.classList.remove('opacity-0'), 10);
+
+                // Start the countdown
+                currentTaskInterval = setInterval(() => {
+                    let timeLeft = Math.ceil((targetEndTime - Date.now()) / 1000);
+                    
+                    if (timeLeft <= 0) { 
+                        clearInterval(currentTaskInterval); 
+                        finishTask(true); 
+                    } else {
+                        countdownEl.innerText = timeLeft;
+                    }
+                }, 1000);
+            };
+
+            // --- Finish Task & Save Data ---
+            function finishTask(success) {
+                isTaskActive = false;
+                popup.classList.add('opacity-0'); 
+                
+                setTimeout(() => popup.classList.add('hidden'), 300);
+                
+                if (success) {
+                    // Lock the task
+                    localStorage.setItem(`ve_task_${currentTaskId}`, Date.now());
+                    
+                    // Securely send reward to backend
+                    fetch(`${API_URL}/api/action`, {
+                        method: "POST", 
+                        body: JSON.stringify({ 
+                            telegram_id: tgId, 
+                            action: "earn", 
+                            amount: currentReward, 
+                            title: `Speed Run ${currentTaskId} Completed` 
+                        }), 
+                        headers: { 'Content-Type': 'application/json' }
+                    }).catch(e => console.log("Database Sync Error: ", e));
+                    
+                    showToast(`+${currentReward} V-Tokens Earned`);
+                    renderTasks();
+                } else {
+                    // Anti-Cheat triggered
+                    if (tg) {
+                        tg.showAlert("Run Failed: You left the track early!");
+                    } else {
+                        alert("Run Failed: You left the track early!");
+                    }
+                }
+            }
+
+            // --- Anti-Cheat Visibility Check ---
+            document.addEventListener("visibilitychange", () => {
+                // If they come back to the app while a task is active, check the time
+                if (!document.hidden && isTaskActive) {
+                    // 2-second grace period
+                    if (Date.now() < targetEndTime - 2000) {
+                        clearInterval(currentTaskInterval); 
+                        finishTask(false);
+                    }
+                }
+            });
+
+            // --- Passive Background Timer Update ---
+            setInterval(() => {
+                let now = Date.now();
+                let needsRender = false;
+                
+                document.querySelectorAll('.timer-text').forEach(el => {
+                    let exp = parseInt(el.getAttribute('data-expire'));
+                    if (now >= exp) {
+                        needsRender = true; 
+                    } else {
+                        el.innerText = formatTimeLeft(exp - now);
+                    }
+                });
+                
+                // Re-render if a task naturally unlocks
+                if (needsRender) {
+                    renderTasks();
+                }
+            }, 60000);
+
+            // Run initial render
+            renderTasks();
+        });
+    </script>
+</body>
+</html>

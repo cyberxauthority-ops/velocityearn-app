@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>VelocityEarn - Hub</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src='//libtl.com/sdk.js' data-zone='10409696' data-sdk='show_10409696'></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#171717",          // Deep Carbon / Asphalt
+                        "on-surface": "#F8FAFC",       
+                        "surface-container-lowest": "#0A0A0A", 
+                        "surface-container-low": "#262626",
+                        "surface-container": "#404040",
+                        "on-surface-variant": "#A3A3A3", 
+                        "primary": "#E11D48",          // Neon Crimson Red
+                        "primary-container": "#9F1239",
+                        "on-primary": "#FFFFFF",       
+                        "secondary": "#F59E0B",        // Turbo Amber
+                    },
+                    fontFamily: {
+                        "headline": ["Orbitron", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #171717; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        h1, h2, h3, .font-headline { 
+            font-family: 'Orbitron', sans-serif; 
+        }
+        
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        .progress-ring-circle { 
+            transition: stroke-dashoffset 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform: rotate(-90deg); 
+            transform-origin: 50% 50%; 
+        }
+        
+        .red-glow { 
+            box-shadow: 0 4px 25px rgba(225, 29, 72, 0.4); 
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+
+    <header class="fixed top-0 w-full z-50 bg-[#171717]/90 backdrop-blur-xl flex items-center justify-between px-5 h-16 border-b border-primary/30">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container border border-primary/50 p-0.5 transform -skew-x-6">
+                <img alt="Driver" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=Driver&background=E11D48&color=FFF&rounded=false"/>
+            </div>
+            <div class="flex flex-col">
+                <span class="font-headline text-sm font-bold tracking-widest text-on-surface uppercase">Driver Profile</span>
+                <span class="text-[10px] text-primary font-medium tracking-widest uppercase">@username</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 bg-gradient-to-r from-primary/20 to-primary/5 px-3 py-1.5 rounded-lg border border-primary/40 transform -skew-x-6">
+            <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">speed</span>
+            <span class="text-primary font-bold text-sm font-headline">0.0</span>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-24 px-5">
+        
+        <section class="flex flex-col items-center justify-center space-y-8">
+            <div class="relative flex items-center justify-center">
+                <div class="absolute w-56 h-56 rounded-full bg-primary/20 blur-[50px]"></div>
+                
+                <svg class="w-64 h-64 drop-shadow-[0_0_15px_rgba(225,29,72,0.3)]">
+                    <circle class="text-surface-container" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="4"></circle>
+                    <circle class="text-primary progress-ring-circle" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691.15" stroke-dashoffset="691.15" stroke-linecap="round" stroke-width="10"></circle>
+                </svg>
+                
+                <div class="absolute flex flex-col items-center text-center">
+                    <span class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase mb-1">Engine Heat Limit</span>
+                    <div class="flex items-baseline gap-1 font-headline">
+                        <span class="text-6xl font-black text-on-surface tracking-tighter italic">0</span>
+                        <span class="text-xl text-on-surface-variant font-bold">/60</span>
+                    </div>
+                    <div class="mt-3 text-[10px] font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-md border border-primary/20">
+                        0% Capacity
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm">
+                <button class="w-full bg-gradient-to-r from-primary-container to-primary text-on-primary py-4 px-6 rounded-xl font-headline font-black text-xl red-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-widest uppercase transform -skew-x-3">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+                    Engage Boost
+                </button>
+                <p class="text-center text-on-surface-variant text-[11px] mt-4 font-medium tracking-widest uppercase">
+                    Ignition sequence standing by...
+                </p>
+            </div>
+        </section>
+
+        <section class="mt-8 grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-low p-5 rounded-xl border border-white/5 relative overflow-hidden transform -skew-x-2">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="material-symbols-outlined text-secondary">local_fire_department</span>
+                </div>
+                <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Streak</p>
+                <p class="text-2xl font-headline font-bold text-white italic">1 <span class="text-xs text-secondary font-medium not-italic">Day</span></p>
+            </div>
+            
+            <div class="bg-surface-container-low p-5 rounded-xl border border-white/5 relative overflow-hidden transform -skew-x-2">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="material-symbols-outlined text-primary">military_tech</span>
+                </div>
+                <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Driver Tier</p>
+                <p class="text-2xl font-headline font-bold text-white italic">Pro <span class="text-xs text-primary font-medium not-italic">Top 5%</span></p>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed bottom-0 w-full z-50">
+        <nav class="bg-surface-container-lowest/95 backdrop-blur-xl border-t border-primary/20 flex justify-around items-center px-2 py-3 pb-safe">
+            <a class="flex flex-col items-center p-2 text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_max</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Hub</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_tasks.html">
+                <span class="material-symbols-outlined">route</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Runs</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_withdraw.html">
+                <span class="material-symbols-outlined">ev_station</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Pit Stop</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_profile.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Driver</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- MONETAG IN-APP INTERSTITIAL INITIALIZATION ---
+            if (typeof show_10409696 !== 'undefined') {
+                show_10409696({ 
+                    type: 'inApp', 
+                    inAppSettings: { 
+                        frequency: 2, 
+                        capping: 0.1, 
+                        interval: 30, 
+                        timeout: 5, 
+                        everyPage: false 
+                    } 
+                }).catch(e => console.log("Monetag Initialization Error: ", e));
+            }
+
+            // === CLOUDFLARE BACKEND ===
+            const API_URL = "https://velocityearn-backend.cyberx-authority.workers.dev";
+            
+            const tg = window.Telegram?.WebApp;
+            if (tg) {
+                tg.expand();
+            }
+            
+            const tgUser = tg?.initDataUnsafe?.user;
+            const tgId = tgUser ? String(tgUser.id) : "test_user_ve001"; 
+
+            // --- Configuration & Local Variables ---
+            const MAX_ADS = 60;
+            const RESET_INTERVAL_MS = 6 * 60 * 60 * 1000; 
+            
+            let points = 0; 
+            let adCount = parseInt(localStorage.getItem('ve_adCount')) || 0;
+            let firstAdTime = parseInt(localStorage.getItem('ve_firstAdTime')) || null;
+            let btnPresses = parseInt(localStorage.getItem('ve_btnPresses')) || 0;
+            let specialTarget = parseInt(localStorage.getItem('ve_specialTarget')) || 10;
+            
+            let isSpecialMode = btnPresses >= specialTarget;
+
+            // --- Dynamic UI Selectors ---
+            const ui = {
+                userName: document.querySelector('header .flex-col span:first-child'),
+                userHandle: document.querySelector('header .flex-col span:last-child'),
+                pointsDisplay: document.querySelector('header .bg-gradient-to-r span:last-child'),
+                progCurrent: document.querySelector('.text-6xl'),
+                progPercent: document.querySelector('.text-primary.uppercase.bg-primary\\/10'),
+                progRing: document.querySelector('.progress-ring-circle'),
+                actionBtn: document.querySelector('button.bg-gradient-to-r'),
+                statusText: document.querySelector('p.text-center')
+            };
+
+            // === INITIALIZE APP ===
+            function loadUserData() {
+                if (tgUser) {
+                    ui.userName.innerText = `${tgUser.first_name} ${tgUser.last_name || ''}`.trim();
+                    ui.userHandle.innerText = `@${tgUser.username || tgUser.id}`;
+                    
+                    const avatarImg = document.querySelector('header img');
+                    if (avatarImg && tgUser.photo_url) {
+                        avatarImg.src = tgUser.photo_url;
+                    }
+                }
+
+                fetch(`${API_URL}/api/init`, {
+                    method: "POST", 
+                    body: JSON.stringify({ telegram_id: tgId }), 
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.user) { 
+                        points = data.user.balance; 
+                        updateUI(); 
+                    }
+                })
+                .catch(() => {
+                    // Fallback to local storage if API fails
+                    points = parseFloat(localStorage.getItem('ve_points')) || 0; 
+                    updateUI();
+                });
+            }
+
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-surface-container-low border border-primary/50 text-white px-6 py-3 rounded-lg text-sm font-headline font-bold shadow-2xl z-[150] transition-opacity opacity-0 transform -skew-x-6 tracking-wider';
+                toast.innerText = message;
+                document.body.appendChild(toast);
+                
+                requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+                
+                setTimeout(() => { 
+                    toast.classList.add('opacity-0'); 
+                    setTimeout(() => toast.remove(), 300); 
+                }, 2000);
+            }
+
+            function checkResetCycle() {
+                if (firstAdTime && (Date.now() - firstAdTime) > RESET_INTERVAL_MS) {
+                    adCount = 0; 
+                    firstAdTime = null; 
+                    localStorage.setItem('ve_adCount', 0); 
+                    localStorage.removeItem('ve_firstAdTime');
+                }
+            }
+
+            function updateUI() {
+                checkResetCycle();
+                isSpecialMode = btnPresses >= specialTarget;
+                
+                ui.pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+                ui.progCurrent.innerText = adCount;
+                
+                let percent = Math.min((adCount / MAX_ADS) * 100, 100);
+                ui.progPercent.innerText = `${percent.toFixed(0)}% Capacity`;
+                
+                const circumference = 691.15;
+                ui.progRing.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+
+                if (adCount >= MAX_ADS) {
+                    ui.actionBtn.classList.add('opacity-50', 'pointer-events-none');
+                    ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">lock</span> Engine Overheated`;
+                    ui.statusText.innerText = `Cooling down...`;
+                } else {
+                    ui.actionBtn.classList.remove('opacity-50', 'pointer-events-none');
+                    
+                    if (isSpecialMode) {
+                        ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">local_fire_department</span> Turbo Nitrous`;
+                        ui.actionBtn.className = "w-full bg-gradient-to-r from-secondary to-yellow-300 text-on-primary py-4 px-6 rounded-xl font-headline font-black text-xl red-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-widest uppercase transform -skew-x-3";
+                        ui.statusText.innerText = `High-speed run available!`;
+                    } else {
+                        ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">electric_bolt</span> Engage Boost`;
+                        ui.actionBtn.className = "w-full bg-gradient-to-r from-primary-container to-primary text-on-primary py-4 px-6 rounded-xl font-headline font-black text-xl red-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-widest uppercase transform -skew-x-3";
+                        ui.statusText.innerText = `${specialTarget - btnPresses} shifts until Turbo`;
+                    }
+                }
+            }
+
+            // --- Action Button Click Event ---
+            ui.actionBtn.addEventListener('click', () => {
+                if (adCount >= MAX_ADS) return;
+                
+                const origHtml = ui.actionBtn.innerHTML;
+                const origClass = ui.actionBtn.className;
+                
+                ui.actionBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Accelerating...`;
+                ui.actionBtn.classList.add('opacity-80', 'pointer-events-none');
+
+                if (typeof show_10409696 !== 'undefined') {
+                    const adCall = isSpecialMode ? show_10409696('pop') : show_10409696();
+                    
+                    adCall.then(() => { 
+                        finishTask(true); 
+                        resetButton(origHtml, origClass); 
+                    }).catch(e => { 
+                        showToast("Boost Failed."); 
+                        resetButton(origHtml, origClass); 
+                    });
+                } else {
+                    showToast("Engine Offline."); 
+                    resetButton(origHtml, origClass);
+                }
+
+                function resetButton(html, cls) { 
+                    ui.actionBtn.innerHTML = html; 
+                    ui.actionBtn.className = cls; 
+                    updateUI(); 
+                }
+            });
+
+            // --- Save Earnings ---
+            function finishTask(success) {
+                if (success) {
+                    let reward = isSpecialMode ? (Math.random() < 0.5 ? 2.5 : 3.0) : (Math.random() < 0.5 ? 1.0 : 1.5);
+                    
+                    fetch(`${API_URL}/api/action`, {
+                        method: "POST", 
+                        body: JSON.stringify({ 
+                            telegram_id: tgId, 
+                            action: "earn", 
+                            amount: reward, 
+                            title: isSpecialMode ? "Turbo Nitrous Used" : "Standard Boost" 
+                        }), 
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.user) { 
+                            points = data.user.balance; 
+                            localStorage.setItem('ve_points', points); 
+                            updateUI(); 
+                        }
+                    })
+                    .catch(() => { 
+                        // Fallback local save
+                        points += reward; 
+                        localStorage.setItem('ve_points', points); 
+                        updateUI(); 
+                    });
+
+                    if (isSpecialMode) { 
+                        btnPresses = 0; 
+                        specialTarget = Math.floor(Math.random() * (11 - 8 + 1)) + 8; 
+                        localStorage.setItem('ve_specialTarget', specialTarget); 
+                    } else { 
+                        btnPresses++; 
+                    }
+
+                    adCount++;
+                    if (!firstAdTime) {
+                        firstAdTime = Date.now();
+                    }
+                    
+                    localStorage.setItem('ve_adCount', adCount);
+                    localStorage.setItem('ve_firstAdTime', firstAdTime);
+                    localStorage.setItem('ve_btnPresses', btnPresses);
+                    
+                    showToast(`+${reward} V-Tokens Captured`);
+                    updateUI();
+                }
+            }
+            
+            // Boot sequence
+            loadUserData(); 
+        });
+    </script>
+</body>
+</html>

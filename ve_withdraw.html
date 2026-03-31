@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>VelocityEarn - Pit Stop</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src='//libtl.com/sdk.js' data-zone='10409696' data-sdk='show_10409696'></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#171717",          // Deep Carbon / Asphalt
+                        "on-surface": "#F8FAFC",       
+                        "surface-container-lowest": "#0A0A0A", 
+                        "surface-container-low": "#262626",
+                        "surface-container": "#404040",
+                        "on-surface-variant": "#A3A3A3", 
+                        "primary": "#E11D48",          // Neon Crimson Red
+                        "primary-container": "#9F1239",
+                        "on-primary": "#FFFFFF",       
+                        "secondary": "#F59E0B",        // Turbo Amber
+                    },
+                    fontFamily: {
+                        "headline": ["Orbitron", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #171717; 
+            -webkit-tap-highlight-color: transparent; 
+            min-height: max(884px, 100dvh); 
+        }
+        
+        h1, h2, h3, .font-headline { 
+            font-family: 'Orbitron', sans-serif; 
+        }
+        
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        /* Hide the default HTML summary arrow */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+
+    <header class="fixed top-0 w-full z-50 bg-[#171717]/90 backdrop-blur-xl flex items-center justify-between px-5 h-16 border-b border-primary/30">
+        <span class="font-headline text-xl font-bold tracking-widest text-on-surface uppercase transform -skew-x-6">Pit Stop</span>
+    </header>
+
+    <main class="pt-24 px-5 space-y-6 max-w-md mx-auto w-full">
+        
+        <section class="rounded-xl bg-surface-container-lowest p-6 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)] relative overflow-hidden transform -skew-x-2">
+            <div class="absolute right-0 top-0 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+            
+            <div class="relative z-10">
+                <span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest font-headline">Payload Capacity</span>
+                
+                <div class="flex items-end gap-2 mt-2">
+                    <h1 id="total-points-display" class="text-5xl font-headline font-black text-white italic">...</h1>
+                    <span class="text-2xl font-headline font-bold text-primary mb-1">V-T</span>
+                </div>
+                
+                <div class="mt-4 inline-block text-[10px] text-on-surface-variant font-bold uppercase tracking-widest bg-surface-container-low px-3 py-1.5 rounded-md border border-white/5">
+                    Min Refuel: 1000 Tokens
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-surface-container-low border-l-4 border-primary p-4 rounded-r-lg shadow-lg transform -skew-x-2">
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+                Pit Stop windows are exclusively open from the <span class="text-primary font-bold">10th-13th</span> and <span class="text-primary font-bold">25th-28th</span> of every month. Plan your runs accordingly.
+            </p>
+        </section>
+
+        <div id="withdraw-methods-wrapper" class="space-y-4">
+            
+            <details class="group bg-surface-container-low rounded-xl border border-white/5 open:border-primary/40 transition-all shadow-md transform -skew-x-2" open>
+                <summary class="flex justify-between items-center p-5 cursor-pointer select-none active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">currency_bitcoin</span>
+                        <span class="font-headline font-bold text-lg tracking-wide uppercase">Crypto Transfer</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                
+                <div class="p-5 pt-0 space-y-4">
+                    <div class="grid grid-cols-3 gap-3">
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg text-center active:bg-primary/20 transition-colors" data-type="crypto" data-name="USDT-TRC20">
+                            <div class="font-headline font-bold text-sm">USDT</div>
+                            <div class="text-[9px] text-on-surface-variant mt-1 tracking-widest">TRC20</div>
+                        </button>
+                        
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg text-center active:bg-primary/20 transition-colors" data-type="crypto" data-name="BNB-BEP20">
+                            <div class="font-headline font-bold text-sm">BNB</div>
+                            <div class="text-[9px] text-on-surface-variant mt-1 tracking-widest">BEP20</div>
+                        </button>
+                        
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg text-center active:bg-primary/20 transition-colors" data-type="crypto" data-name="LTC">
+                            <div class="font-headline font-bold text-sm">LTC</div>
+                            <div class="text-[9px] text-on-surface-variant mt-1 tracking-widest">LITECOIN</div>
+                        </button>
+                    </div>
+                    
+                    <div id="crypto-input-section" class="hidden">
+                        <input id="crypto-input" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg p-4 text-sm focus:border-primary focus:outline-none text-white placeholder-on-surface-variant/50 transition-all font-headline tracking-widest" placeholder="Destination Wallet Address" type="text"/>
+                    </div>
+                </div>
+            </details>
+
+            <details class="group bg-surface-container-low rounded-xl border border-white/5 open:border-primary/40 transition-all shadow-md transform -skew-x-2">
+                <summary class="flex justify-between items-center p-5 cursor-pointer select-none active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">account_balance</span>
+                        <span class="font-headline font-bold text-lg tracking-wide uppercase">Fiat Gateway (BD)</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                
+                <div class="p-5 pt-0 space-y-4">
+                    <div class="grid grid-cols-3 gap-3">
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg font-headline font-bold text-sm active:bg-primary/20 transition-colors" data-type="local" data-name="Bkash">
+                            bKash
+                        </button>
+                        
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg font-headline font-bold text-sm active:bg-primary/20 transition-colors" data-type="local" data-name="Nagad">
+                            Nagad
+                        </button>
+                        
+                        <button class="method-btn bg-surface-container-lowest border border-white/10 p-3 rounded-lg font-headline font-bold text-sm active:bg-primary/20 transition-colors" data-type="local" data-name="Rocket">
+                            Rocket
+                        </button>
+                    </div>
+                    
+                    <div id="local-input-section" class="hidden">
+                        <input id="local-input" class="w-full bg-surface-container-lowest border border-white/10 rounded-lg p-4 text-sm focus:border-primary focus:outline-none text-white placeholder-on-surface-variant/50 transition-all font-headline tracking-widest" placeholder="Mobile Account Number" type="tel"/>
+                    </div>
+                </div>
+            </details>
+            
+        </div>
+
+        <button id="submit-withdraw" class="w-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-headline font-black text-lg py-4 rounded-xl active:scale-95 transition-all shadow-[0_4px_20px_rgba(225,29,72,0.3)] mt-6 transform -skew-x-3 uppercase tracking-widest disabled:opacity-50 disabled:grayscale disabled:pointer-events-none">
+            Execute Transfer
+        </button>
+        
+    </main>
+
+    <div class="fixed bottom-0 w-full z-50">
+        <nav class="bg-surface-container-lowest/95 backdrop-blur-xl border-t border-primary/20 flex justify-around items-center px-2 py-3 pb-safe">
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="index.html">
+                <span class="material-symbols-outlined">home_max</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Hub</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_tasks.html">
+                <span class="material-symbols-outlined">route</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Runs</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">ev_station</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Pit Stop</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="ve_profile.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Driver</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // === CLOUDFLARE CONFIG ===
+            const API_URL = "https://velocityearn-backend.cyberx-authority.workers.dev";
+            
+            const tg = window.Telegram?.WebApp;
+            if (tg) {
+                tg.expand();
+            }
+            
+            const tgId = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : "test_user_ve001"; 
+
+            // --- State Variables ---
+            let points = 0;
+            let selectedType = null;
+            let selectedMethodName = null;
+            
+            // --- UI Elements ---
+            const pointsDisplay = document.getElementById('total-points-display');
+            const withdrawWrapper = document.getElementById('withdraw-methods-wrapper');
+            const submitBtn = document.getElementById('submit-withdraw');
+            
+            const methodBtns = document.querySelectorAll('.method-btn');
+            const cryptoSection = document.getElementById('crypto-input-section');
+            const localSection = document.getElementById('local-input-section');
+            const cryptoInput = document.getElementById('crypto-input');
+            const localInput = document.getElementById('local-input');
+
+            // --- Toast Notification ---
+            function showToast(msg) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-surface-container-low border border-primary/50 text-white px-6 py-3 rounded-lg text-sm font-headline font-bold shadow-2xl z-[150] transition-opacity opacity-0 transform -skew-x-6 tracking-wider whitespace-nowrap';
+                toast.innerText = msg;
+                document.body.appendChild(toast);
+                
+                requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+                
+                setTimeout(() => { 
+                    toast.classList.add('opacity-0'); 
+                    setTimeout(() => toast.remove(), 300); 
+                }, 2500);
+            }
+
+            // --- Fetch True Balance ---
+            fetch(`${API_URL}/api/init`, { 
+                method: "POST", 
+                body: JSON.stringify({ telegram_id: tgId }), 
+                headers: { 'Content-Type': 'application/json' } 
+            })
+            .then(res => res.json())
+            .then(data => { 
+                if(data.user) { 
+                    points = data.user.balance; 
+                    pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1); 
+                } 
+            })
+            .catch(() => { 
+                // Fallback
+                points = parseFloat(localStorage.getItem('ve_points')) || 0; 
+                pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1); 
+            });
+
+            // --- Date Restriction Logic ---
+            const today = new Date().getDate();
+            const isWithdrawPeriod = (today >= 10 && today <= 13) || (today >= 25 && today <= 28);
+            
+            if (!isWithdrawPeriod) {
+                withdrawWrapper.classList.add('opacity-50', 'pointer-events-none', 'grayscale');
+                submitBtn.disabled = true; 
+                submitBtn.innerHTML = `Pit Stop Closed <span class="material-symbols-outlined ml-2 text-sm">lock</span>`;
+            }
+
+            // --- Method Selection Logic ---
+            methodBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset all buttons
+                    methodBtns.forEach(b => { 
+                        b.classList.remove('border-primary', 'bg-primary/20'); 
+                        b.classList.add('border-white/10'); 
+                    });
+                    
+                    // Highlight selected button
+                    btn.classList.add('border-primary', 'bg-primary/20'); 
+                    btn.classList.remove('border-white/10');
+                    
+                    // Store selected data
+                    selectedType = btn.getAttribute('data-type'); 
+                    selectedMethodName = btn.getAttribute('data-name');
+                    
+                    // Toggle input fields
+                    if (selectedType === 'crypto') { 
+                        cryptoSection.classList.remove('hidden'); 
+                        localSection.classList.add('hidden'); 
+                    } else { 
+                        localSection.classList.remove('hidden'); 
+                        cryptoSection.classList.add('hidden'); 
+                    }
+                });
+            });
+
+            // --- Accordion Exclusivity ---
+            const accordions = document.querySelectorAll('details');
+            accordions.forEach(acc => {
+                acc.addEventListener('click', (e) => {
+                    if (!acc.hasAttribute('open')) {
+                        accordions.forEach(other => {
+                            if (other !== acc) {
+                                other.removeAttribute('open');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // --- Submit Withdrawal Request ---
+            submitBtn.addEventListener('click', () => {
+                if (points < 1000) {
+                    return showToast("Insufficient Payload: 1000 V-T Min");
+                }
+                
+                if (!selectedType || !selectedMethodName) {
+                    return showToast("Select a Transfer Network.");
+                }
+                
+                let details = selectedType === 'crypto' ? cryptoInput.value.trim() : localInput.value.trim();
+                
+                if (!details) {
+                    return showToast("Enter your destination coordinates.");
+                }
+
+                // UI Loading State
+                submitBtn.disabled = true; 
+                submitBtn.innerHTML = `<span class="material-symbols-outlined animate-spin mr-2">sync</span> Routing...`;
+                
+                // Secure API Call
+                fetch(`${API_URL}/api/action`, {
+                    method: "POST", 
+                    body: JSON.stringify({ 
+                        telegram_id: tgId, 
+                        action: "withdraw", 
+                        amount: points, 
+                        details: { 
+                            type: selectedType, 
+                            network: selectedMethodName, 
+                            address: details 
+                        } 
+                    }), 
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) { 
+                        showToast(data.error); 
+                        resetSubmitBtn();
+                        return; 
+                    }
+                    
+                    // Success! Update UI
+                    pointsDisplay.innerText = data.user.balance; 
+                    localStorage.setItem('ve_points', data.user.balance);
+                    
+                    showToast("Transfer Logged in Mainframe.");
+                    
+                    // Reload page to reset forms after a short delay
+                    setTimeout(() => location.reload(), 1500);
+                })
+                .catch(() => { 
+                    showToast("Connection Error: Server Offline."); 
+                    resetSubmitBtn(); 
+                });
+            });
+
+            function resetSubmitBtn() {
+                submitBtn.disabled = false; 
+                submitBtn.innerHTML = "Execute Transfer";
+            }
+            
+        });
+    </script>
+</body>
+</html>
